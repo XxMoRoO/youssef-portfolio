@@ -1,0 +1,43 @@
+type User @table {
+  username: String!
+  email: String!
+  displayName: String!
+  bio: String
+  avatarUrl: String
+  socialLinks: String
+}
+
+type Project @table {
+  title: String!
+  description: String!
+  imageUrl: String
+  demoUrl: String
+  repoUrl: String
+  tags: String
+  user: User!
+}
+
+type Skill @table {
+  name: String!
+  category: String!
+  proficiencyLevel: Int
+  user: User!
+}
+
+type Experience @table {
+  title: String!
+  organization: String!
+  startDate: Date!
+  endDate: Date
+  description: String
+  isCurrentRole: Boolean
+  user: User!
+}
+
+type Inquiry @table {
+  senderName: String!
+  senderEmail: String!
+  message: String!
+  createdAt: Timestamp
+  user: User!
+}

@@ -1,0 +1,40 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      username: "jdoe",
+      email: "jdoe@example.com",
+      displayName: "John Doe",
+      bio: "Software developer and coffee enthusiast."
+    },
+    {
+      username: "asmith",
+      email: "asmith@example.com",
+      displayName: "Alice Smith",
+      bio: "Designer and creative problem solver."
+    }
+  ])
+  
+  project_insertMany(data: [
+    {
+      title: "Portfolio Website",
+      description: "A personal site built with Next.js and Tailwind.",
+      tags: "web,react,nextjs",
+      user: { id: "00000000-0000-0000-0000-000000000000" }
+    }
+  ])
+  
+  skill_insertMany(data: [
+    {
+      name: "GraphQL",
+      category: "Frontend",
+      proficiencyLevel: 5,
+      user: { id: "00000000-0000-0000-0000-000000000000" }
+    },
+    {
+      name: "Figma",
+      category: "Design",
+      proficiencyLevel: 4,
+      user: { id: "00000000-0000-0000-0000-000000000001" }
+    }
+  ])
+}

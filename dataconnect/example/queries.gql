@@ -1,0 +1,32 @@
+mutation CreateUserAccount($username: String!, $email: String!, $displayName: String!) @auth(level: PUBLIC) {
+  user_insert(data: {
+    username: $username,
+    email: $email,
+    displayName: $displayName
+  })
+}
+
+query GetMyProfile @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    username
+    displayName
+    bio
+  }
+}
+
+mutation AddExperience($title: String!, $organization: String!, $startDate: Date!) @auth(level: USER) {
+  experience_insert(data: {
+    title: $title,
+    organization: $organization,
+    startDate: $startDate,
+    userId_expr: "auth.uid"
+  })
+}
+
+query ListUserProjects($userId: UUID!) @auth(level: PUBLIC) {
+  projects(where: {userId: {eq: $userId}}) {
+    title
+    description
+    demoUrl
+  }
+}
